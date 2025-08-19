@@ -15,24 +15,23 @@ Créer une variable d'environnement dans Postman :
 
 #### **GET** - Lister tous les clients
 ```
-GET {{URL_BASE}}/api/clients
+GET {{URL_BASE}}/clients
 ```
 
 #### **GET** - Obtenir un client par ID
 ```
-GET {{URL_BASE}}/api/clients/{id}
+GET {{URL_BASE}}/clients/{id}
 ```
 
 #### **POST** - Créer un nouveau client
 ```
-POST {{URL_BASE}}/api/clients
+POST {{URL_BASE}}/clients
 Content-Type: application/json
 
 {
     "nom": "Dupont",
-    "prenom": "Jean",
     "email": "jean.dupont@email.com",
-    "telephone": "0123456789"
+    
 }
 ```
 
@@ -40,7 +39,7 @@ Content-Type: application/json
 
 #### **GET** - Lister toutes les factures
 ```
-GET {{URL_BASE}}/api/factures
+GET {{URL_BASE}}/factures
 ```
 
 #### **GET** - Obtenir une facture par ID
@@ -81,7 +80,7 @@ GET {{URL_BASE}}/factures/client/{idClient}
 
 #### **POST** - Ajouter une ligne à une facture existante
 ```
-POST {{URL_BASE}}/api/lignes-facture
+POST {{URL_BASE}}/lignes-facture
 Content-Type: application/json
 
 {
@@ -95,7 +94,7 @@ Content-Type: application/json
 
 #### **PUT** - Mettre à jour une ligne de facture
 ```
-PUT {{URL_BASE}}/api/lignes-facture/{id}
+PUT {{URL_BASE}}/lignes-facture/{id}
 Content-Type: application/json
 
 {
@@ -108,7 +107,7 @@ Content-Type: application/json
 
 #### **DELETE** - Supprimer une ligne de facture
 ```
-DELETE {{URL_BASE}}/api/lignes-facture/{id}
+DELETE {{URL_BASE}}/lignes-facture/{id}
 ```
 
 ## Tests de scénarios courants
@@ -144,73 +143,5 @@ POST /factures/1
   ]
 }
 
-# Étape 3: Récupérer la facture créée
-GET /api/factures/1
-```
 
-### 2. Récupérer toutes les factures d'un client spécifique
-```bash
-GET /factures/client/1
-```
 
-### 3. Obtenir une facture avec ses détails
-```bash
-GET /api/factures/1
-```
-
-## Codes de réponse HTTP
-
-- **200 OK** : Requête réussie
-- **201 Created** : Ressource créée avec succès
-- **400 Bad Request** : Données invalides
-- **404 Not Found** : Ressource non trouvée
-- **500 Internal Server Error** : Erreur serveur
-
-## Dépannage
-
-### Erreur 400 Bad Request
-- Vérifier le format JSON dans le body
-- S'assurer que tous les champs requis sont présents
-- Vérifier que le client existe avant de créer une facture
-
-### Erreur 404 Not Found
-- Vérifier l'URL et l'ID de la ressource
-- S'assurer que la ressource existe
-
-### Erreur 500 Internal Server Error
-- Vérifier les logs de l'application
-- S'assurer que la base de données est accessible
-
-## Lancement de l'application
-
-### 1. Démarrer l'application
-```bash
-# Dans le dossier web-mvc
-./mvnw spring-boot:run
-```
-
-### 2. Vérifier que l'application tourne
-```bash
-curl http://localhost:8080/api/clients
-```
-
-## Configuration Postman rapide
-
-### Headers par défaut
-Créer une collection avec ces headers par défaut :
-- `Content-Type: application/json`
-- `Accept: application/json`
-
-### Tests de base
-Ajouter ces tests dans Postman pour vérifier les réponses :
-
-```javascript
-// Vérifier le statut 200
-pm.test("Status code is 200", function () {
-    pm.response.to.have.status(200);
-});
-
-// Vérifier le Content-Type
-pm.test("Content-Type is application/json", function () {
-    pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
-});
